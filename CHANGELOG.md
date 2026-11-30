@@ -1,5 +1,11 @@
 # @rushdb/skills
 
+## 3.0.6
+
+### Patch Changes
+
+- 5581d41: Point idempotent writes in `rushdb-agent-memory` to the MCP `upsertRecords` tool. `createRecord` and `bulkCreateRecords` no longer accept `mergeBy` / `mergeStrategy` in `@rushdb/mcp-server`; the explicit preference example now calls `upsertRecords`, and the `rushdb-query-builder` mutation table lists it.
+
 ## 3.0.5
 
 ### Patch Changes

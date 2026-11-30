@@ -141,6 +141,7 @@ findRecords({
 | `setRecord`                         | Replace all fields on an existing record                        |
 | `deleteRecord` / `deleteRecordById` | Destructive — preview first                                     |
 | `bulkCreateRecords`                 | Batch insert via nested JSON                                    |
+| `upsertRecords`                     | Create or update records matched on `mergeBy` fields; overwrites existing values |
 | `bulkDeleteRecords`                 | **Destructive batch** — always preview with `findRecords` first |
 | `attachRelation`                    | Create a relationship between two records                       |
 | `detachRelation`                    | Remove a relationship                                           |

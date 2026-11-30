@@ -63,21 +63,23 @@ In mixed native + MCP mode, omit the outer `SESSION` when it would merely duplic
 
 ## Explicit Preference
 
+Use `upsertRecords`, so a repeated preference updates the existing record for the same subject and category instead of adding a duplicate:
+
 ```json
 {
   "label": "PREFERENCE",
-  "data": {
-    "subjectKey": "user:local",
-    "category": "coding-style",
-    "preference": "Prefer TypeScript strict mode",
-    "active": true,
-    "observedAt": "2026-08-18T09:30:00Z",
-    "provenance": "explicit-user-request"
-  },
-  "options": {
-    "mergeBy": ["subjectKey", "category"],
-    "mergeStrategy": "append"
-  }
+  "data": [
+    {
+      "subjectKey": "user:local",
+      "category": "coding-style",
+      "preference": "Prefer TypeScript strict mode",
+      "active": true,
+      "observedAt": "2026-08-18T09:30:00Z",
+      "provenance": "explicit-user-request"
+    }
+  ],
+  "mergeBy": ["subjectKey", "category"],
+  "mergeStrategy": "append"
 }
 ```
 

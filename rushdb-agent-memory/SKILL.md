@@ -75,7 +75,7 @@ When MCP is the selected interface:
 4. Link related records through nested import or explicit relationships.
 5. In mixed mode, leave completed-turn capture to the native provider and use MCP only for intentional graph operations.
 
-Use `createRecord` for one record and `bulkCreateRecords` for nested records. For idempotent writes, provide deterministic identity fields with `options.mergeBy` and `options.mergeStrategy: "append"`.
+Use `createRecord` for one flat record and `bulkCreateRecords` for nested records; both only create new records. For idempotent writes, use `upsertRecords` with deterministic identity fields in `mergeBy` and `mergeStrategy: "append"`. It updates the matching record in place, so the client may ask the user to confirm.
 
 For exact query syntax, use the `rushdb-query-builder` skill and call `getSearchQuerySpec` for vector, traversal, aggregation, or datetime queries.
 

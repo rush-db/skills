@@ -56,7 +56,7 @@ a certified metric, and the server lists `runSql`.
 
 ### `rushdb-query-builder`
 
-For the classic toolset (`findRecords`, `?tools=classic`) and standalone engines. Teaches the mandatory 3-step workflow for querying RushDB: schema discovery → intent classification → query construction. Covers the full SearchQuery shape — `where` filters, `aggregate` functions, `groupBy` modes, relationship traversal, datetime operators, and vector similarity.
+For SearchQuery as the SDK takes it (`db.records.find`) and as `@rushdb/mcp-server` before 3.9 took it (`findRecords`); on 3.9 and later, answer questions with `rushdb-sql-query`. Teaches the mandatory 3-step workflow for querying RushDB: schema discovery → intent classification → query construction. Covers the full SearchQuery shape — `where` filters, `aggregate` functions, `groupBy` modes, relationship traversal, datetime operators, and vector similarity.
 
 Includes a bundled reference file (`references/search-query-spec.md`) with the complete operator reference, syntax rules, and annotated examples loaded on demand.
 

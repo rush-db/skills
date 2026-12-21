@@ -77,7 +77,7 @@ When MCP is the selected interface:
 
 Use `createRecord` for one flat record and `bulkCreateRecords` for nested records; both only create new records. For idempotent writes, use `upsertRecords` with deterministic identity fields in `mergeBy` and `mergeStrategy: "append"`. It updates the matching record in place, so the client may ask the user to confirm.
 
-For exact query syntax, use the `rushdb-query-builder` skill and call `getSearchQuerySpec` for vector, traversal, aggregation, or datetime queries.
+To look memories up, use `runSql` (the `rushdb-sql-query` skill) or `semanticSearch` / `vectorSearch` for recall by meaning; for SearchQuery in SDK code, see the `rushdb-query-builder` skill.
 
 ## Apply Memory Safety Rules
 

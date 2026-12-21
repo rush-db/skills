@@ -12,7 +12,7 @@ This skill guides you through **discovering your schema through conversation** r
 
 ## Prerequisites
 
-- **RushDB MCP server** must be connected — it provides `createRecord`, `bulkCreateRecords`, `findRecords`, and all other tools used. Setup: `npx @rushdb/mcp-server` (requires `RUSHDB_API_KEY` env var). See https://docs.rushdb.com/mcp-server/quickstart
+- **RushDB MCP server** must be connected — it provides `createRecord`, `bulkCreateRecords`, `runSql`, and all other tools used. Setup: `npx @rushdb/mcp-server` (requires `RUSHDB_API_KEY` env var). See https://docs.rushdb.com/mcp-server/quickstart
 - If MCP tools are not available, tell the user to configure the MCP server first and link to the quickstart above.
 
 ---
@@ -442,19 +442,15 @@ A single `bulkCreateRecords` call with 2–3 sample records per label that seeds
 
 ### 3. Starter Queries (3–5 examples)
 
-Concrete `findRecords` calls that answer the user's Q4 questions. Show them what their data looks like in use:
+Concrete `runSql` statements that answer the user's Q4 questions. Show them what their data looks like in use (the relationship table name comes from the type the import created, lowercased):
 
-```json
-// "Find VIP customers with orders in the last 30 days"
-{
-  "labels": ["CUSTOMER"],
-  "where": {
-    "tier": "vip",
-    "ORDER": {
-      "placedAt": { "$gte": { "$subtract": ["$$NOW", { "$days": 30 }] } }
-    }
-  }
-}
+```sql
+-- "Find VIP customers with orders in the last 30 days"
+SELECT DISTINCT c.__id, c."name"
+FROM "CUSTOMER" c
+JOIN rushdb_edges.__rushdb__relation__default__ r ON r.__source_id = c.__id
+JOIN "ORDER" o ON o.__id = r.__target_id
+WHERE c."tier" = 'vip' AND o."placedAt" >= now() - INTERVAL '30 days'
 ```
 
 ---

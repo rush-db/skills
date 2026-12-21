@@ -11,8 +11,8 @@ The shortest path from a question to an answer: read the schema once, write one 
 
 ## Prerequisites
 
-- The **RushDB MCP server** is connected and lists `runSql` (the default toolset since `@rushdb/mcp-server` 3.9). Remote: `https://mcp.rushdb.com/mcp`. Local: `npx @rushdb/mcp-server` with `RUSHDB_API_KEY`. See https://docs.rushdb.com/mcp-server/quickstart
-- If the server lists `findRecords` but not `runSql` (the classic toolset, or a standalone engine in direct mode), use the `rushdb-query-builder` skill instead.
+- The **RushDB MCP server** is connected and lists `runSql` (`@rushdb/mcp-server` 3.9 and later). Remote: `https://mcp.rushdb.com/mcp`. Local: `npx @rushdb/mcp-server` with `RUSHDB_API_KEY`, or `RUSHDB_MODE=direct` against a standalone engine that runs SQL (`sql` among `rushdb serve --languages`, as in the default set). See https://docs.rushdb.com/mcp-server/quickstart
+- If the server lists `findRecords` but not `runSql` (an `@rushdb/mcp-server` before 3.9), use the `rushdb-query-builder` skill instead.
 
 ## Workflow
 
@@ -54,5 +54,5 @@ The result is `{ columns, rows, skip, hasMore }`. `hasMore: true` means more row
 ## Other tools
 
 - Meaning-based search over text with an embedding index: `semanticSearch` / `vectorSearch`. Keyword search: `textSearch`.
-- Writes (`createRecord`, `upsertRecords`, `attachRelation`, `bulkDeleteRecords` …) only when asked. Confirm deletes and overwrites, and show what a bulk delete would hit with `runSql` first. Their `where` uses SearchQuery syntax (`getSearchQuerySpec`).
+- Writes (`createRecord`, `upsertRecords`, `attachRelation`, `bulkDeleteRecords` …) only when asked. Confirm deletes and overwrites, and show what a bulk delete would hit with `runSql` first. Tools that take a `where` (`bulkDeleteRecords`, `exportRecords`, `findOneRecord` …) state its syntax in their description.
 - `smartSearch` turns a question into SQL on the server and uses AI credits: only when the user asks for Smart search.

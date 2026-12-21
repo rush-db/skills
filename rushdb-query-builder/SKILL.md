@@ -1,6 +1,6 @@
 ---
 name: rushdb-query-builder
-description: Build RushDB queries, searches, filters, and aggregations. Use whenever an agent needs to list or filter records, count or group data, traverse relationships, run semantic/vector search, construct a findRecords call, discover live labels and properties, or recall canonical EPISODE and MEMORY_FACT records with mandatory authorization scope prefilters.
+description: Build RushDB queries, searches, filters, and aggregations. Use whenever an agent needs to list or filter records, count or group data, traverse relationships, run semantic/vector search, construct a SearchQuery for the SDK (`db.records.find`) or for `findRecords` on an MCP server before 3.9, discover live labels and properties, or recall canonical EPISODE and MEMORY_FACT records with mandatory authorization scope prefilters.
 ---
 
 # RushDB Query Builder
@@ -13,7 +13,7 @@ A discovery-first workflow for safely and correctly querying RushDB.
 
 - **RushDB MCP server** must be connected — it provides `getSchemaMarkdown`, `findRecords`, and all other tools used in this skill. Setup: `npx @rushdb/mcp-server` (requires `RUSHDB_API_KEY` env var). See https://docs.rushdb.com/mcp-server/quickstart
 - If the MCP tools are not available in the current session, tell the user the MCP server is not configured and link them to the quickstart above.
-- If the server lists `runSql` and not `findRecords` (its default SQL toolset), use the `rushdb-sql-query` skill instead: this skill is for the classic toolset (`?tools=classic` or `RUSHDB_MCP_TOOLS=classic`) and standalone engines.
+- If the server lists `runSql` and not `findRecords` (`@rushdb/mcp-server` 3.9 and later), use the `rushdb-sql-query` skill to answer questions: this skill is for SearchQuery itself, as the SDK takes it (`db.records.find`) and as MCP servers before 3.9 took it (`findRecords`, `getSearchQuerySpec`). On 3.9 the `where` of `bulkDeleteRecords`, `exportRecords`, `findOneRecord` and the other filter tools is the same SearchQuery `where`; read it from `references/search-query-spec.md`.
 - The server runs against **RushDB Cloud** (`RUSHDB_API_KEY`) or a **standalone engine** (`RUSHDB_MODE=direct` with `RUSHDB_ENGINE_URL` and `RUSHDB_ENGINE_TOKEN`). Use only the tools it lists. Against a standalone engine `smartSearch` and the relationship-pattern tools are not listed, `vectorSearch` needs a `queryVector` (a text `query` needs RushDB Cloud's managed embeddings), and only external embedding indexes can be created. Everything else in this skill works the same. If the user asks for a Cloud-only feature, say it needs RushDB Cloud instead of trying a workaround.
 
 ---

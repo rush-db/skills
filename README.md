@@ -32,6 +32,7 @@ tools the server lists.
 
 | Skill                                               | What it teaches                                                                                                              |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [`rushdb-sql-query`](#rushdb-sql-query)             | Answer data questions with one SQL statement: schema, `runSql`, certified definitions, error repair                          |
 | [`rushdb-query-builder`](#rushdb-query-builder)     | Discovery-first workflow, SearchQuery syntax, aggregation, relationship traversal                                            |
 | [`rushdb-agent-memory`](#rushdb-agent-memory)       | Route memory across native providers, MCP, and custom harnesses without duplicate writes                                     |
 | [`rushdb-memory-adapter`](#rushdb-memory-adapter)   | Build and validate lifecycle-aware RushDB integrations for agent runtimes                                                    |
@@ -41,9 +42,21 @@ tools the server lists.
 
 ---
 
+### `rushdb-sql-query`
+
+The shortest path from a question to an answer with the MCP server's default (SQL) toolset: `getSchemaMarkdown` once,
+then one `runSql` statement. Covers how labels, properties and relationships map to tables, the project's certified
+metrics and filters, ranking and aggregation rules, and how to repair a statement from its error or catalog warnings.
+Includes `references/sql-guide.md`.
+
+**Triggers when an agent needs to:** count, list, filter, rank, group or join records, follow relationships, or apply
+a certified metric, and the server lists `runSql`.
+
+---
+
 ### `rushdb-query-builder`
 
-Teaches the mandatory 3-step workflow for querying RushDB: schema discovery → intent classification → query construction. Covers the full SearchQuery shape — `where` filters, `aggregate` functions, `groupBy` modes, relationship traversal, datetime operators, and vector similarity.
+For the classic toolset (`findRecords`, `?tools=classic`) and standalone engines. Teaches the mandatory 3-step workflow for querying RushDB: schema discovery → intent classification → query construction. Covers the full SearchQuery shape — `where` filters, `aggregate` functions, `groupBy` modes, relationship traversal, datetime operators, and vector similarity.
 
 Includes a bundled reference file (`references/search-query-spec.md`) with the complete operator reference, syntax rules, and annotated examples loaded on demand.
 

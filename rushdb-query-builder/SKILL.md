@@ -13,6 +13,7 @@ A discovery-first workflow for safely and correctly querying RushDB.
 
 - **RushDB MCP server** must be connected — it provides `getSchemaMarkdown`, `findRecords`, and all other tools used in this skill. Setup: `npx @rushdb/mcp-server` (requires `RUSHDB_API_KEY` env var). See https://docs.rushdb.com/mcp-server/quickstart
 - If the MCP tools are not available in the current session, tell the user the MCP server is not configured and link them to the quickstart above.
+- If the server lists `runSql` and not `findRecords` (its default SQL toolset), use the `rushdb-sql-query` skill instead: this skill is for the classic toolset (`?tools=classic` or `RUSHDB_MCP_TOOLS=classic`) and standalone engines.
 - The server runs against **RushDB Cloud** (`RUSHDB_API_KEY`) or a **standalone engine** (`RUSHDB_MODE=direct` with `RUSHDB_ENGINE_URL` and `RUSHDB_ENGINE_TOKEN`). Use only the tools it lists. Against a standalone engine `smartSearch` and the relationship-pattern tools are not listed, `vectorSearch` needs a `queryVector` (a text `query` needs RushDB Cloud's managed embeddings), and only external embedding indexes can be created. Everything else in this skill works the same. If the user asks for a Cloud-only feature, say it needs RushDB Cloud instead of trying a workaround.
 
 ---

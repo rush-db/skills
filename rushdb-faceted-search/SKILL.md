@@ -10,7 +10,7 @@ Build filter UIs that stay in sync with your data schema. No hardcoded field nam
 
 ## Prerequisites
 
-- **RushDB MCP server** must be connected — it provides `getSchema`, `propertyValues`, `findRecords`, and all other tools used in this skill. Setup: `npx @rushdb/mcp-server` (requires `RUSHDB_API_KEY` env var). See https://docs.rushdb.com/mcp-server/quickstart
+- **RushDB MCP server** must be connected — it provides `getSchema`, `propertyValues`, `runSql`, and all other tools used in this skill. Setup: `npx @rushdb/mcp-server` (requires `RUSHDB_API_KEY` env var). See https://docs.rushdb.com/mcp-server/quickstart
 - If the MCP tools are not available in the current session, tell the user the MCP server is not configured.
 
 ---
@@ -21,7 +21,7 @@ Build filter UIs that stay in sync with your data schema. No hardcoded field nam
 Step 1  getSchema(labels?)           → property names, types, ids, value ranges
 Step 2  propertyValues(propertyId)     → distinct values or {min, max} per property
 Step 3  Map type → UI widget
-Step 4  findRecords(labels, where)     → filtered results as user interacts
+Step 4  where → db.records.find(...)   → filtered results as user interacts (preview with runSql)
 ```
 
 ---
@@ -119,7 +119,7 @@ Call `propertyValues` only for **string** and **boolean** properties. Number and
 
 ## Step 4 — Build the `where` Clause
 
-As the user selects values, assemble a `where` object and pass it to `findRecords`.
+As the user selects values, assemble a `where` object and pass it to the SDK's `db.records.find({ labels, where })` in the app. To preview what a filter returns from the agent, run the same condition as SQL with `runSql`.
 
 ### Multi-select (string)
 
@@ -374,4 +374,4 @@ const chips = Object.entries(filters).map(([field, value]) => ({
 ## Reference
 
 For the full datetime operator syntax and `$in` / `$gte` / `$lte` reference:
-Load `../rushdb-query-builder/references/search-query-spec.md` or call the MCP tool `getSearchQuerySpec`.
+Load `../rushdb-query-builder/references/search-query-spec.md`.

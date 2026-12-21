@@ -1,0 +1,4 @@
+interface:
+  display_name: 'RushDB SQL Query'
+  short_description: 'Answer data questions with SQL over RushDB'
+  default_prompt: 'Use $rushdb-sql-query to answer this question from the RushDB project with one SQL statement.'
